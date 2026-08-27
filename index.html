@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!-- DESIGN: Oficina de Precisão — ferramenta de bancada em HTML, CSS e JavaScript puro. -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Calculadora de custos e lucro para impressão 3D." />
+    <meta name="theme-color" content="#182d4f" />
+    <title>PrintCost 3D — Calculadora de Impressão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-frame">
+      <aside class="side-rail">
+        <a class="brand-lockup" href="#inicio" aria-label="PrintCost 3D, início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <circle cx="21" cy="25" r="13" fill="none" stroke="currentColor" stroke-width="4" />
+              <circle cx="21" cy="25" r="5" fill="none" stroke="currentColor" stroke-width="3" />
+              <path d="M28 12h12v9M31 16h9M31 20h9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" />
+              <circle cx="41" cy="12" r="3.5" fill="#c8603c" stroke="#fffdf8" stroke-width="2" />
+            </svg>
+          </span>
+          <span>
+            <strong>PrintCost <em>3D</em></strong>
+            <small>PRECIFICAÇÃO DE BANCADA</small>
+          </span>
+        </a>
+
+        <div class="side-intro">
+          <p class="eyebrow">CALCULADORA OPERACIONAL</p>
+          <h1>Transforme gramas em preço com margem.</h1>
+          <p>Controle material, tempo e custos de venda antes de publicar a sua próxima peça.</p>
+        </div>
+
+        <section class="visual-spec" aria-label="Representação de uma impressora 3D">
+          <div class="spec-label">EIXO X · CAMADA 0,20 · MATERIAL</div>
+          <div class="printer-sketch" aria-hidden="true">
+            <i class="printer-frame"></i><i class="printer-bed"></i><i class="printer-head"></i><i class="spool"></i><i class="filament-line"></i>
+          </div>
+          <p>Seu preço precisa acompanhar a precisão do seu processo.</p>
+        </section>
+
+        <section class="how-to" aria-labelledby="how-to-title">
+          <p class="section-kicker" id="how-to-title">ROTEIRO DE USO</p>
+          <ol>
+            <li><b>01</b><span>Informe o rolo e a peça em gramas.</span></li>
+            <li><b>02</b><span>Acrescente o tempo e custos de produção.</span></li>
+            <li><b>03</b><span>Simule a venda e confira sua margem.</span></li>
+          </ol>
+        </section>
+
+        <p class="side-note"><span>i</span> Você não precisa pesar o rolo: o rendimento é estimado a partir do peso original e da peça.</p>
+      </aside>
+
+      <main class="work-area" id="inicio">
+        <header class="topline">
+          <div class="calibration-line" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="topline-content">
+            <p><b>CALC-01</b><i></i> Cálculo atualizado a cada ajuste</p>
+            <div>
+              <button class="text-action" type="button" id="example-btn">Usar exemplo</button>
+              <button class="text-action" type="button" id="clear-btn">Limpar</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="workspace-heading" aria-labelledby="workspace-title">
+          <div>
+            <p class="eyebrow">FICHA DE PRODUÇÃO</p>
+            <h2 id="workspace-title">Seu custo, sem suposições escondidas.</h2>
+          </div>
+          <p>Preencha os campos na sequência. Os resultados são calculados automaticamente.</p>
+        </section>
+
+        <div class="workspace-grid">
+          <form class="input-track" id="calculator-form" novalidate>
+            <section class="form-section" aria-labelledby="filament-title">
+              <div class="section-heading">
+                <span class="section-icon indigo" aria-hidden="true">◎</span>
+                <div><p>ETAPA 01</p><h3 id="filament-title">Rolo de filamento</h3></div>
+                <span class="section-tag">MATÉRIA-PRIMA</span>
+              </div>
+              <div class="fields-grid three-columns">
+                <label class="field" for="roll-price"><span>Valor do rolo</span><span class="input-shell money"><b>R$</b><input id="roll-price" type="text" inputmode="decimal" value="110" aria-describedby="roll-price-help" /></span><small id="roll-price-help">Quanto você pagou pelo filamento.</small></label>
+                <label class="field" for="roll-weight"><span>Peso do rolo</span><span class="input-shell"><input id="roll-weight" type="text" inputmode="decimal" value="1" aria-describedby="roll-weight-help" /><b>kg</b></span><small id="roll-weight-help">Normalmente, 1 kg = 1.000 g.</small></label>
+                <article class="filament-stat"><span>ESTA PEÇA USA</span><strong id="piece-roll-percent">8,5%</strong><small>do peso total do rolo</small></article>
+              </div>
+              <div class="roll-readout">
+                <span class="dial" id="piece-roll-dial"><b id="dial-percent">8,5%</b><small>do rolo</small></span>
+                <div><p><strong id="estimated-yield">11 peças</strong> com um rolo completo</p><span>Estimativa para peças com o mesmo peso.</span></div>
+                <p class="unit-cost"><span>VALOR POR GRAMA</span><strong id="cost-per-gram">R$ 0,11</strong></p>
+              </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="print-title">
+              <div class="section-heading">
+                <span class="section-icon copper" aria-hidden="true">▦</span>
+                <div><p>ETAPA 02</p><h3 id="print-title">Esta impressão</h3></div>
+                <span class="section-tag">PRODUÇÃO</span>
+              </div>
+              <div class="fields-grid four-columns">
+                <label class="field" for="piece-weight"><span>Peso da peça</span><span class="input-shell"><input id="piece-weight" type="text" inputmode="decimal" value="85" aria-describedby="piece-weight-help" /><b>g</b></span><small id="piece-weight-help">Valor mostrado pelo fatiador.</small></label>
+                <label class="field" for="print-hours"><span>Tempo de impressão</span><span class="input-shell"><input id="print-hours" type="text" inputmode="decimal" value="4,5" aria-describedby="print-hours-help" /><b>h</b></span><small id="print-hours-help">Tempo previsto pelo fatiador.</small></label>
+                <label class="field" for="energy-hour"><span>Energia por hora</span><span class="input-shell money"><b>R$</b><input id="energy-hour" type="text" inputmode="decimal" value="0,95" aria-describedby="energy-hour-help" /></span><small id="energy-hour-help">Custo médio da impressora ligada.</small></label>
+                <label class="field" for="extra-cost"><span>Custos extras</span><span class="input-shell money"><b>R$</b><input id="extra-cost" type="text" inputmode="decimal" value="2,50" aria-describedby="extra-cost-help" /></span><small id="extra-cost-help">Manutenção, mão de obra ou insumos.</small></label>
+              </div>
+              <div class="cost-strip"><span>Filamento <strong id="filament-cost">R$ 9,35</strong></span><span>Energia <strong id="energy-cost">R$ 4,28</strong></span><span>Impressão <strong id="print-cost">R$ 16,13</strong></span></div>
+            </section>
+
+            <section class="form-section last-section" aria-labelledby="sale-title">
+              <div class="section-heading">
+                <span class="section-icon pine" aria-hidden="true">□</span>
+                <div><p>ETAPA 03</p><h3 id="sale-title">Venda e canais</h3></div>
+                <span class="section-tag">PRECIFICAÇÃO</span>
+              </div>
+              <div class="fields-grid five-columns">
+                <label class="field" for="sale-price"><span>Preço de venda</span><span class="input-shell money"><b>R$</b><input id="sale-price" type="text" inputmode="decimal" value="69,90" aria-describedby="sale-price-help" /></span><small id="sale-price-help">Valor exibido ao cliente.</small></label>
+                <label class="field" for="packaging-cost"><span>Custo da embalagem</span><span class="input-shell money"><b>R$</b><input id="packaging-cost" type="text" inputmode="decimal" value="3" aria-describedby="packaging-cost-help" /></span><small id="packaging-cost-help">Caixa, papel, etiqueta e proteção.</small></label>
+                <label class="field" for="fixed-fee"><span>Taxa fixa Shopee</span><span class="input-shell money"><b>R$</b><input id="fixed-fee" type="text" inputmode="decimal" value="4" aria-describedby="fixed-fee-help" /></span><small id="fixed-fee-help">Padrão inicial: R$ 4,00 por pedido.</small></label>
+                <label class="field" for="marketplace-fee"><span>Taxa percentual Shopee</span><span class="input-shell"><input id="marketplace-fee" type="text" inputmode="decimal" value="20" aria-describedby="marketplace-fee-help" /><b>%</b></span><small id="marketplace-fee-help">Padrão inicial: 20% da venda.</small></label>
+                <label class="field" for="target-margin"><span>Margem desejada</span><span class="input-shell"><input id="target-margin" type="text" inputmode="decimal" value="30" aria-describedby="target-margin-help" /><b>%</b></span><small id="target-margin-help">Usada para estimar o preço sugerido.</small></label>
+              </div>
+              <p class="form-alert" id="margin-alert" hidden>A soma da taxa percentual e da margem desejada precisa ficar abaixo de 100%.</p>
+            </section>
+          </form>
+
+          <aside class="results-track" aria-label="Resultados da precificação">
+            <section class="price-card">
+              <div><p>CUSTO AFERIDO DA PEÇA</p><strong id="total-cost">R$ 19,13</strong></div>
+              <span class="result-mark" aria-hidden="true">▣</span>
+              <div class="bar-list"><p>Impressão <b id="print-cost-bar">R$ 16,13</b><i><em id="print-cost-share"></em></i></p><p>Embalagem <b id="packaging-cost-bar">R$ 3,00</b><i><em id="packaging-cost-share"></em></i></p></div>
+              <small>Inclui filamento, energia, extras e embalagem. Taxas de venda ficam separadas.</small>
+            </section>
+
+            <section class="profit-card" id="profit-card">
+              <header><span>LEITURA DE MARGEM</span><b aria-hidden="true">↗</b></header>
+              <strong id="profit">R$ 32,80</strong><i class="brl-tag">BRL</i>
+              <p>Lucro estimado <b id="profit-margin">46,92% de margem</b></p>
+              <div class="margin-scale"><i id="margin-bar"></i></div>
+              <small id="profit-message">A margem atual atende à sua meta configurada.</small>
+            </section>
+
+            <section class="sale-summary">
+              <p><span>Preço de venda</span><b id="sale-price-summary">R$ 69,90</b></p>
+              <p><span>− Taxas de marketplace</span><b id="marketplace-total-fee">R$ 17,98</b></p>
+              <p><span>− Custo total</span><b id="total-cost-summary">R$ 19,13</b></p>
+              <p class="liquid"><span>Valor líquido</span><b id="net-revenue">R$ 51,92</b></p>
+            </section>
+
+            <section class="recommendation-card">
+              <header><span aria-hidden="true">↘</span><div><p>PONTO DE DECISÃO</p><h3>Preço de referência</h3></div></header>
+              <div><p><span>SEM PREJUÍZO</span><strong id="break-even">R$ 28,91</strong></p><p><span id="target-margin-label">COM 30% DE MARGEM</span><strong id="suggested-price">R$ 46,25</strong></p></div>
+            </section>
+
+            <section class="stock-card"><p>PROJEÇÃO DE MATERIAL</p><strong id="yield-card">11 peças</strong><span>aproximadamente por rolo</span></section>
+
+            <button class="copy-button" type="button" id="copy-btn"><span aria-hidden="true">⧉</span><span id="copy-button-text">Copiar resumo da simulação</span></button>
+          </aside>
+        </div>
+
+        <footer><p>Os resultados são estimativas. Acrescente impostos, frete, perdas e mão de obra em “Custos extras” quando aplicável.</p><span>PRINTCOST 3D · FERRAMENTA LOCAL</span></footer>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
